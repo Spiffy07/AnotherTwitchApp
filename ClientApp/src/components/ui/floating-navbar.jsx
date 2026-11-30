@@ -67,14 +67,14 @@ export function FloatingNavbar() {
   const [size, setSize] = useState("base");
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     setIsScrolled(window.scrollY > 20);
+  //   };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
 
   useEffect(() => {
     // Tailwind default breakpoints
@@ -138,14 +138,14 @@ export function FloatingNavbar() {
             {navLinks.map((link) => (
               <li key={link.label}>
                 <a
-                  href="/"
-                  onClick={() => {
-                    window.scrollTo({
-                      top: size === "lg" ? link.lgScrollY : link.xlScrollY,
-                      behavior: "smooth",
-                    });
-                    navigate(link.href);
-                  }}
+                  href={link.href}
+                  // onClick={() => {
+                  //   window.scrollTo({
+                  //     top: size === "lg" ? link.lgScrollY : link.xlScrollY,
+                  //     behavior: "smooth",
+                  //   });
+                  //   //navigate(link.href);
+                  // }}
                   className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-accent"
                 >
                   {link.label}
@@ -186,19 +186,19 @@ export function FloatingNavbar() {
                   {navLinks.map((link) => (
                     <li key={link.label}>
                       <a
-                        href="/"
-                        onClick={() => {
-                          window.scrollTo({
-                            top:
-                              size === "base"
-                                ? link.scrollY
-                                : size === "sm"
-                                  ? link.smScrollY
-                                  : link.mdScrollY,
-                            behavior: "smooth",
-                          });
-                          navigate(link.href);
-                        }}
+                        href={link.href}
+                        // onClick={() => {
+                        //   window.scrollTo({
+                        //     top:
+                        //       size === "base"
+                        //         ? link.scrollY
+                        //         : size === "sm"
+                        //           ? link.smScrollY
+                        //           : link.mdScrollY,
+                        //     behavior: "smooth",
+                        //   });
+                        //   navigate(link.href);
+                        // }}
                         className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-accent"
                       >
                         {link.label}
