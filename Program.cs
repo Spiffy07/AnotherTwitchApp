@@ -135,9 +135,9 @@ try
         }).ExcludeFromDescription();
 
     }
-    app.UseStaticFiles();
     app.UseDefaultFiles();
-    app.UseHttpsRedirection();
+    app.UseStaticFiles();
+    //app.UseHttpsRedirection();
 
     app.UseRouting();
     app.UseAuthentication();
