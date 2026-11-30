@@ -72,7 +72,7 @@
     "prestart": "node aspnetcore-https && node aspnetcore-react",
     "start": "rimraf ./build && craco start && npm run build:tailwind && react-scripts start",
     "build:tailwind": "tailwindcss -i ./src/custom.css -o ./src/output.css --minify",
-    "build": "craco build && npm run build:tailwind",
+    "build": "npm run build:tailwind && craco build",
     "test": "cross-env CI=true craco test --env=jsdom",
     "eject": "react-scripts eject",
     "lint": "eslint ./src/"
