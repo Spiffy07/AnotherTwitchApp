@@ -9,6 +9,9 @@ import MyProductTable from "../components/ProductTableTutorial/ProductTable";
 import MyNavMenu from "@/components/MyNavMenu/MyNavMenu";
 import Footer from "@/components/Footer";
 
+import bgImage from "@/Media/background1440.png";
+import ridleyImage from "@/Media/RidleyBaby.png";
+
 export function MyComponents() {
   const [count, setCount] = useState(0);
   const containerRef = useRef(null);
@@ -32,14 +35,14 @@ export function MyComponents() {
       <div ref={containerRef} className="relative h-auto w-full overflow-hidden">
         {/* Slow Background Layer */}
         {/* <motion.div
-          style={{ y: yBg }}
-          className="absolute inset-0 h-full w-full -z-2 bg-[url('..\\ClientApp\\Media\\background.png')] bg-cover"
+          style={{ y: yBg, backgroundImage: `url(${bgImage})` }}
+          className="absolute inset-0 h-full w-full -z-2 bg-cover"
         /> */}
 
         {/* Faster Midground Layer */}
         {/* <motion.div
-          style={{ y: yMid }}
-          className="absolute inset-0 -z-1 w-full bg-[url('..\\ClientApp\\Media\\RidleyBaby.png')]  bg-no-repeat bg-position-[80%_30%]"
+          style={{ y: yMid, backgroundImage: `url(${ridleyImage})` }}
+          className="absolute inset-0 -z-1 w-full bg-no-repeat bg-position-[80%_30%]"
         /> */}
 
         {/* Normal Scrolling Content */}
