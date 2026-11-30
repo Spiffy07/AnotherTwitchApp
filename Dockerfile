@@ -7,7 +7,7 @@ COPY ClientApp/ ./
 RUN npm run build
 
 # --- Stage 2: Build the .NET 10 Backend ---
-FROM ://microsoft.com AS backend-build
+FROM ://microsoft.com/dotnet/sdk:10.0 AS backend-build
 WORKDIR /app-build
 COPY ["AnotherTwitchApp.csproj", "./"]
 RUN dotnet restore "AnotherTwitchApp.csproj"
@@ -19,7 +19,7 @@ FROM backend-build AS publish
 RUN dotnet publish "AnotherTwitchApp.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # --- Stage 4: Assemble Final Runtime Image (.NET 10) ---
-FROM ://microsoft.com AS final
+FROM ://microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 
