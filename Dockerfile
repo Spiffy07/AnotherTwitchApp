@@ -16,7 +16,7 @@ RUN dotnet build "AnotherTwitchApp.csproj" -c Release -o /app/build
 
 # --- Stage 3: Publish the .NET Application ---
 FROM backend-build AS publish
-RUN dotnet publish "AnotherTwitchApp.csproj" -c Release -o /app/publish /p:UseAppHost=false /p:PublishRunWebPack=false
+RUN dotnet publish "AnotherTwitchApp.csproj" -c Release -o /app/publish /p:UseAppHost=false /p:SkipWebPack=false
 
 # --- Stage 4: Assemble Final Runtime Image (.NET 10) ---
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
