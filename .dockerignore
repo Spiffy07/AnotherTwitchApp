@@ -1,0 +1,23 @@
+# Node / React build & dependency folders
+**/node_modules
+ClientApp/build
+ClientApp/.env*
+
+# .NET build & cache folders
+**/bin
+**/obj
+.vs
+*.user
+*.suo
+
+# Git & Docker files
+.git
+.gitignore
+Dockerfile
+.dockerignore
+
+# Local databases, logs, and secrets
+*.db
+*.sqlite
+*.log
+appsettings.Development.json
